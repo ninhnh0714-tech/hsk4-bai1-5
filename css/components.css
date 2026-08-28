@@ -1,0 +1,49 @@
+/* Nút, chip, thẻ điều hướng — dùng lại ở mọi màn hình */
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--surface)}
+.seg button{background:none;border:0;padding:7px 13px;cursor:pointer;font-size:13.5px;color:var(--muted);border-right:1px solid var(--line-2)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"],.seg button[aria-current="true"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;font-size:13.5px;color:var(--ink-2)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn{background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);border-radius:9px;padding:9px 16px;cursor:pointer;font-size:14px;font-weight:600}
+.btn.ghost{background:var(--surface);color:var(--ink-2);border-color:var(--line);font-weight:500}
+.btn:disabled{opacity:.45;cursor:default}
+.iconbtn{background:none;border:1px solid var(--line);border-radius:8px;width:30px;height:30px;flex:none;display:grid;place-items:center;cursor:pointer;color:var(--muted)}
+.iconbtn:hover{color:var(--accent);border-color:var(--accent-line)}
+.iconbtn svg{width:15px;height:15px}
+.iconbtn.on{color:var(--good);border-color:var(--good)}
+
+.lsn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;padding:8px;border-radius:9px;cursor:pointer;color:var(--ink-2)}
+.lsn:hover{background:var(--surface-2)}
+.lsn[aria-current="true"]{background:var(--accent-soft);color:var(--ink)}
+.lsn .n{font-family:var(--mono);font-size:12px;width:22px;height:22px;flex:none;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;color:var(--muted)}
+.lsn[aria-current="true"] .n{border-color:var(--accent-line);color:var(--accent);font-weight:600}
+.lsn .t{min-width:0}
+.lsn .t b{display:block;font-family:var(--han);font-weight:500;font-size:15px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lsn .t i{display:block;font-style:normal;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.navbtn{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:9px 10px;border-radius:9px;cursor:pointer;font-size:14.5px;color:var(--ink-2)}
+.navbtn:hover{background:var(--surface-2)}
+.navbtn[aria-current="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.navbtn svg{width:17px;height:17px;flex:none;opacity:.85}
+
+/* Popup tra từ */
+.pop{position:fixed;z-index:60;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:14px 16px;max-width:280px}
+.pop .hz{font-family:var(--han);font-size:26px;font-weight:500;line-height:1.2}
+.pop .pyv{color:var(--accent);font-weight:500;font-size:14px;margin-top:3px}
+.pop .mn{font-size:14.5px;margin-top:7px;color:var(--ink-2)}
+.pop .tag{display:inline-block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--seal);background:var(--seal-soft);border-radius:99px;padding:2px 8px;margin-top:9px}
+.pop .say{margin-top:10px}
+.backdrop{position:fixed;inset:0;z-index:50}
+
+/* Thanh phát audio cố định dưới màn hình */
+.abar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 26px -18px rgba(0,0,0,.5)}
+.abar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:11px 30px}
+.play{width:42px;height:42px;flex:none;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;cursor:pointer}
+.play svg{width:18px;height:18px}
+.abar .meta{min-width:120px}
+.abar .meta b{display:block;font-family:var(--han);font-size:14px;font-weight:500;line-height:1.3}
+.abar .meta span{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.scrub{flex:1;display:flex;align-items:center;gap:10px;min-width:0}
+input[type=range]{flex:1;accent-color:var(--accent);height:4px;min-width:60px}
+.time{font-family:var(--mono);font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+@media (max-width:860px){ .abar-in{padding:10px 14px;gap:10px} .abar .meta{display:none} }
