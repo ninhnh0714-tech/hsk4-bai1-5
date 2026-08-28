@@ -1,7 +1,7 @@
-# HSK 4 · Bài 1–5
+# HSK 4 · Bài 1–10
 
 Web app học tiếng Trung theo giáo trình **《HSK标准教程 4上》** (bản chú giải tiếng Việt),
-bài 1 đến bài 5. Không dùng framework, không cần bước build — chỉ HTML + CSS + JavaScript
+bài 1 đến bài 10. Không dùng framework, không cần bước build — chỉ HTML + CSS + JavaScript
 thuần (ES modules) và dữ liệu JSON.
 
 ## Tính năng
@@ -58,10 +58,10 @@ js/
   speech.js                đọc chữ Hán bằng giọng máy
   views/                   mỗi màn hình một file
 data/
-  lessons.json             5 bài: bài khóa, từ mới, ngữ pháp, bài tập
-  dict.json                từ điển tra nhanh, 1.052 mục
+  lessons.json             10 bài: bài khóa, từ mới, ngữ pháp, bài tập
+  dict.json                từ điển tra nhanh, 1.662 mục
 audio/
-  01-1.mp3 … 05-5.mp3      25 file audio gốc của giáo trình
+  01-1.mp3 … 10-5.mp3      50 file audio gốc của giáo trình
 ```
 
 ## Sửa nội dung
@@ -93,7 +93,7 @@ Toàn bộ nội dung nằm trong `data/lessons.json`. Cấu trúc một bài:
 ```
 
 `dict.json` là `{"từ": ["pinyin", "nghĩa tiếng Việt"]}`. Thêm từ vào đây thì popup tra từ
-nhận ra ngay. Muốn thêm bài 6–10: nối thêm phần tử vào `lessons.json`, bổ sung từ vào
+nhận ra ngay. Muốn thêm bài của quyển hạ: nối thêm phần tử vào `lessons.json`, bổ sung từ vào
 `dict.json`, chép file MP3 tương ứng vào `audio/`.
 
 Sau khi sửa code, tăng `CACHE_VERSION` trong `sw.js` để trình duyệt lấy bản mới thay vì

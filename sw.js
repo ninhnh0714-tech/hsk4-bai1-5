@@ -1,6 +1,6 @@
 // Service worker: cho phép mở app khi mất mạng và không tải lại audio đã nghe.
 // Đổi CACHE_VERSION mỗi khi sửa code để trình duyệt lấy bản mới.
-const CACHE_VERSION = 'hsk4-v1';
+const CACHE_VERSION = 'hsk4-v2';
 const SHELL = 'shell-' + CACHE_VERSION;
 const MEDIA = 'media-' + CACHE_VERSION;
 
