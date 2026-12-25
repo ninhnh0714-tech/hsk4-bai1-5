@@ -1,6 +1,6 @@
 // Service worker: cho phép mở app khi mất mạng và không tải lại audio đã nghe.
 // Đổi CACHE_VERSION mỗi khi sửa code để trình duyệt lấy bản mới.
-const CACHE_VERSION = 'hsk4-v2';
+const CACHE_VERSION = 'hsk4-v3';
 const SHELL = 'shell-' + CACHE_VERSION;
 const MEDIA = 'media-' + CACHE_VERSION;
 
@@ -10,8 +10,8 @@ const SHELL_FILES = [
   'manifest.webmanifest',
   'css/tokens.css', 'css/base.css', 'css/layout.css', 'css/components.css', 'css/views.css',
   'js/app.js', 'js/dom.js', 'js/data.js', 'js/store.js', 'js/speech.js', 'js/popup.js', 'js/audio.js', 'js/render.js',
-  'js/views/text.js', 'js/views/vocab.js', 'js/views/grammar.js', 'js/views/listen.js', 'js/views/quiz.js',
-  'data/lessons.json', 'data/dict.json',
+  'js/views/text.js', 'js/views/vocab.js', 'js/views/grammar.js', 'js/views/listen.js', 'js/views/quiz.js', 'js/views/workbook.js',
+  'data/lessons.json', 'data/dict.json', 'data/workbook.json',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'
 ];
 

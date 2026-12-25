@@ -13,6 +13,9 @@ main{padding:26px 30px 140px;min-width:0}
 .page-head p{margin:6px 0 0;color:var(--muted);font-size:15px}
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
 
+/* 20 bài: cuộn riêng danh sách bài để phần Chế độ luôn nằm trong tầm nhìn */
+@media (min-width:861px){ .rail .lessons{max-height:calc(100vh - 500px);min-height:210px;overflow-y:auto} }
+
 @media (max-width:860px){
   .app{grid-template-columns:1fr}
   .rail{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:16px 16px 12px}

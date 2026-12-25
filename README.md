@@ -1,7 +1,7 @@
-# HSK 4 · Bài 1–10
+# HSK 4 · Bài 1–20
 
-Web app học tiếng Trung theo giáo trình **《HSK标准教程 4上》** (bản chú giải tiếng Việt),
-bài 1 đến bài 10. Không dùng framework, không cần bước build — chỉ HTML + CSS + JavaScript
+Web app học tiếng Trung theo giáo trình **《HSK标准教程 4上》** và **《4下》** (bản chú giải
+tiếng Việt), bài 1 đến bài 20, kèm bài tập trong sách bài tập. Không dùng framework, không cần bước build — chỉ HTML + CSS + JavaScript
 thuần (ES modules) và dữ liệu JSON.
 
 ## Tính năng
@@ -13,8 +13,9 @@ thuần (ES modules) và dữ liệu JSON.
 | Ngữ pháp | Các điểm 注释 và mục 比一比, kèm ví dụ có pinyin và bản dịch. |
 | Luyện nghe | Làm mờ chữ Hán, nghe trước rồi mở dần từng câu. Tốc độ 0.75× / 1× / 1.25×, lặp lại. |
 | Kiểm tra | Hán → Việt, Việt → Hán, và bài tập điền từ lấy từ phần 练习 của sách. |
+| Bài tập | 50 câu mỗi bài từ sách bài tập 练习册: nghe (có audio), đọc, viết. Chấm điểm từng phần, xem lại lời thoại và đáp án. |
 
-Tiến độ học (từ đã thuộc, điểm quiz, giao diện sáng/tối) lưu trong `localStorage` của
+Tiến độ học (từ đã thuộc, điểm quiz, bài tập đã làm, giao diện sáng/tối) lưu trong `localStorage` của
 từng thiết bị — không đồng bộ giữa máy tính và điện thoại.
 
 App là PWA: mở trên điện thoại rồi chọn "Thêm vào màn hình chính" là dùng được như một
@@ -58,10 +59,14 @@ js/
   speech.js                đọc chữ Hán bằng giọng máy
   views/                   mỗi màn hình một file
 data/
-  lessons.json             10 bài: bài khóa, từ mới, ngữ pháp, bài tập
-  dict.json                từ điển tra nhanh, 1.662 mục
+  lessons.json             20 bài: bài khóa, từ mới, ngữ pháp, bài tập điền từ
+  workbook.json            50 câu × 20 bài của sách bài tập, nạp khi mở màn hình Bài tập
+  dict.json                từ điển tra nhanh, 2.850 mục
 audio/
-  01-1.mp3 … 10-5.mp3      50 file audio gốc của giáo trình
+  01-1.mp3 … 20-5.mp3      100 file audio gốc của giáo trình
+  wb/01-1.mp3 … 20-3.mp3   60 file nghe của sách bài tập (nén 40 kbps)
+images/wb/
+  01-49.jpg … 20-50.jpg    40 tranh cho câu 49 và 50 của sách bài tập
 ```
 
 ## Sửa nội dung
@@ -93,8 +98,22 @@ Toàn bộ nội dung nằm trong `data/lessons.json`. Cấu trúc một bài:
 ```
 
 `dict.json` là `{"từ": ["pinyin", "nghĩa tiếng Việt"]}`. Thêm từ vào đây thì popup tra từ
-nhận ra ngay. Muốn thêm bài của quyển hạ: nối thêm phần tử vào `lessons.json`, bổ sung từ vào
-`dict.json`, chép file MP3 tương ứng vào `audio/`.
+nhận ra ngay.
+
+`workbook.json` là mảng 20 bài, cùng thứ tự với `lessons.json`. Mỗi câu có số thứ tự `n` như
+trong sách và đáp án `a` (`true`/`false`, hoặc vị trí của đáp án đúng, tính từ 0):
+
+| Khóa | Câu | Nội dung |
+|---|---|---|
+| `tf` | 1–5 | nghe, câu ★ `q` đúng hay sai |
+| `dialogs`, `passages` | 6–12, 13–22 | nghe, câu hỏi `q`, 4 lựa chọn `opts` |
+| `banks` | 23–30 | hai nhóm, mỗi nhóm một khung từ `bank`; `（）` trong `lines` là chỗ trống |
+| `order` | 31–34 | ba vế câu `parts`, `a` là thứ tự đúng |
+| `reading` | 35–43 | đoạn văn `text` và các câu hỏi `items` |
+| `build` | 44–48 | ghép các từ `words` thành câu `a` |
+| `picture` | 49–50 | từ cho sẵn `word`, câu mẫu `a`, tranh `images/wb/<bài>-<câu>.jpg` |
+
+Trong `text`, dấu `|` ngăn cách các từ để tra nghĩa.
 
 Sau khi sửa code, tăng `CACHE_VERSION` trong `sw.js` để trình duyệt lấy bản mới thay vì
 bản đã cache.
@@ -108,5 +127,5 @@ File `.nojekyll` để GitHub Pages không bỏ qua các thư mục bắt đầu
 
 ## Nguồn
 
-Nội dung trích từ 《HSK标准教程 4上》 bản chú giải tiếng Việt (Nhân Trí Việt) và file MP3
+Nội dung trích từ 《HSK标准教程 4上》, 《4下》 và hai cuốn 练习册 bản chú giải tiếng Việt (Nhân Trí Việt) và file MP3
 đi kèm giáo trình. Dùng cho mục đích học tập cá nhân.

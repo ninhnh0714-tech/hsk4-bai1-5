@@ -22,7 +22,7 @@ export const store = {
 
 /** Trạng thái hiện tại của app */
 export const S = {
-  lesson: store.get('lesson', 0),   // chỉ số bài đang xem (0-4)
+  lesson: store.get('lesson', 0),   // chỉ số bài đang xem (0-19)
   mode: 'text',                     // màn hình đang mở
   track: 0,                         // phần bài khóa đang chọn (0-4)
   showPinyin: store.get('showPinyin', true),

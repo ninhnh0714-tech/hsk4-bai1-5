@@ -15,6 +15,18 @@ export async function loadData() {
   return { LESSONS, DICT, KEYWORDS };
 }
 
+let workbook = null;
+
+/** Bài tập trong sách bài tập, chỉ nạp khi mở màn hình "Bài tập" */
+export async function loadWorkbook() {
+  if (!workbook) {
+    const r = await fetch('data/workbook.json');
+    if (!r.ok) throw new Error('workbook.json: ' + r.status);
+    workbook = await r.json();
+  }
+  return workbook;
+}
+
 /** Toàn bộ từ mới của một bài (gộp 5 phần bài khóa, bỏ trùng) */
 export function lessonVocab(index) {
   const out = [];

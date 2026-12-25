@@ -71,3 +71,47 @@
 .opt.right{border-color:var(--good);background:var(--good-soft)}
 .opt.wrong{border-color:var(--seal);background:var(--seal-soft)}
 .score{font-family:var(--mono);font-size:44px;font-weight:500;font-variant-numeric:tabular-nums}
+
+/* Bài tập (sách bài tập) */
+.trk.part .lbl b{font-family:var(--ui)}
+.trk.done .lbl i{color:var(--good);font-weight:600}
+#main .wb-hint{margin:0 0 14px}
+.wb-list{display:flex;flex-direction:column;gap:12px;max-width:760px}
+.wb-item .qmeta .ok{color:var(--good);font-weight:600}
+.wb-item .qmeta .no{color:var(--seal);font-weight:600}
+.wb-q{font-family:var(--han);font-size:18px;line-height:1.7;margin:0 0 10px}
+.wb-text{font-family:var(--han);font-size:18px;line-height:1.9;margin:0}
+.wb-text .tk{line-height:inherit}
+.wb-sub{border-top:1px solid var(--line-2);margin-top:16px;padding-top:14px}
+.wb-opts{display:flex;flex-direction:column;gap:8px}
+.wb-opts.row{flex-direction:row;flex-wrap:wrap}
+.wb-opts.row .opt{min-width:64px;text-align:center}
+.wb-opts.grid{display:grid;grid-template-columns:1fr 1fr}
+.wb-opts .opt{display:flex;align-items:baseline;gap:10px;padding:9px 14px}
+.wb-opts.row .opt{justify-content:center}
+.wb-opts .opt .hz{font-size:16.5px;line-height:1.5}
+.wb-opts .opt .k{font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
+.wb-opts .opt[aria-pressed="true"]:not(.right):not(.wrong){border-color:var(--accent);background:var(--accent-soft)}
+.wb-script{border-top:1px solid var(--line-2);margin-top:14px;padding-top:12px}
+.wb-bank{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0;font-family:var(--han);font-size:18px}
+.wb-bank b{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--muted)}
+.wb-blank{display:inline-block;min-width:3em;margin:0 4px;text-align:center;border-bottom:1.5px solid var(--accent-line);color:var(--accent);line-height:1.4}
+.wb-line{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:46px;border-bottom:1.5px solid var(--line);padding-bottom:8px;margin-bottom:12px}
+.wb-words{display:flex;flex-wrap:wrap;gap:8px}
+.wb-word{font-family:var(--han);font-size:17px;background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:6px 13px;cursor:pointer}
+.wb-word:hover:not(:disabled){border-color:var(--accent-line);background:var(--accent-soft)}
+.wb-line .wb-word{background:var(--accent-soft);border-color:var(--accent-line)}
+.wb-word:disabled{cursor:default}
+.wb-answer{font-family:var(--han);font-size:17px;line-height:1.7;margin:12px 0 0;padding:8px 14px;border-radius:9px;background:var(--good-soft)}
+.wb-answer b{display:block;font-family:var(--ui);font-size:12.5px;color:var(--good)}
+.wb-pic{display:flex;gap:18px;align-items:flex-start}
+.wb-pic img{width:220px;max-width:42%;border-radius:9px;border:1px solid var(--line);background:#fff}
+.wb-word-given{font-family:var(--ui);font-size:14px;color:var(--muted);margin:0 0 8px}
+.wb-word-given b{font-family:var(--han);font-size:19px;font-weight:500;color:var(--ink);margin-left:4px}
+.wb-pic textarea::placeholder{font-family:var(--ui);font-size:14.5px}
+.wb-pic .body{flex:1;min-width:0}
+.wb-pic textarea{width:100%;font-family:var(--han);font-size:17px;line-height:1.6;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:9px 12px;resize:vertical}
+.wb-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px}
+.wb-score{font-family:var(--mono);font-size:26px;font-weight:500;font-variant-numeric:tabular-nums}
+@media (max-width:860px){ .wb-pic{flex-direction:column} .wb-pic img{max-width:100%} .wb-pic .body{width:100%} }
+@media (max-width:480px){ .wb-opts.grid{grid-template-columns:1fr} }
